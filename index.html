@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigyantra — Where Curiosity Meets Technology, and Innovation Takes Flight | Sri Lakshmi Suma Educational Society</title>
+  <meta name="description" content="Vigyantra, under Sri Lakshmi Suma Educational Society, empowers school students through Robotics & Automation, Aero Physics, Drones, Electronics & IoT, 3D Printing, Python & AI, and Student Project Support." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080E1A'/%3E%3Cpath d='M16 18 L32 48 L48 18' fill='none' stroke='%237AD918' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/robotics-lab-hd.jpg" />
+  <link rel="preload" as="image" href="assets/courtyard-flight-lab.jpg" />
+  <link rel="preload" as="image" href="assets/drones-lab-hd.jpg" />
+  <link rel="preload" as="image" href="assets/iot-lab-hd.jpg" />
+  <link rel="preload" as="image" href="assets/printing3d-lab-hd.jpg" />
+  <link rel="preload" as="image" href="assets/python-ai-lab-hd.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       WELCOME CHARACTER INTRO MODAL — Vigi Greets Every Visitor on Arrival
+       ====================================================================== -->
+  <div id="vigiWelcomeBackdrop" class="vigi-welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="vigiWelcomeHeading">
+    <div class="vigi-welcome-modal">
+      <div class="vigi-welcome-top">
+        <div class="vigi-top-logos" style="gap: 10px;">
+          <span class="font-orbitron" style="color: #8CE619; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em;">VIGYANTRA</span>
+          <span style="color: rgba(255,255,255,0.35);">|</span>
+          <span style="color: #E2E8F0; font-size: 0.82rem; font-weight: 600;">Interactive STEM Guide</span>
+        </div>
+        <button id="closeWelcomeBtn" class="vigi-welcome-close" type="button" aria-label="Skip intro and enter website">
+          Enter Website &times;
+        </button>
+      </div>
+
+      <div class="vigi-welcome-body">
+        <div class="vigi-stage-box">
+          <!-- Custom Animated SVG Mascot: VIGI the Vigyantra Guide -->
+          <svg id="vigiWelcomeSvg" class="vigi-svg is-speaking" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" aria-label="Vigi, Vigyantra interactive robot host">
+            <defs>
+              <linearGradient id="vigiGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8CE619" />
+                <stop offset="100%" stop-color="#1E9E43" />
+              </linearGradient>
+              <linearGradient id="vigiBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#E7F0F9" />
+              </linearGradient>
+              <linearGradient id="vigiVisorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0B1E3D" />
+                <stop offset="100%" stop-color="#163563" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="100" cy="206" rx="44" ry="8" fill="rgba(11,27,52,0.14)" />
+            <path d="M84 182 Q100 206 116 182 Z" fill="#F59E0B" opacity="0.88" />
+            <path d="M90 182 Q100 198 110 182 Z" fill="#FEF08A" />
+
+            <line x1="100" y1="36" x2="100" y2="18" stroke="#0B1E3D" stroke-width="5" stroke-linecap="round" />
+            <ellipse cx="100" cy="15" rx="26" ry="5" fill="#0EA5E9" opacity="0.85" />
+            <circle cx="100" cy="15" r="5.5" fill="#F59E0B" />
+
+            <rect x="46" y="34" width="108" height="74" rx="28" fill="url(#vigiGreenGrad)" stroke="#0B1E3D" stroke-width="4" />
+            <rect x="34" y="56" width="12" height="28" rx="6" fill="#F59E0B" stroke="#0B1E3D" stroke-width="3" />
+            <rect x="154" y="56" width="12" height="28" rx="6" fill="#F59E0B" stroke="#0B1E3D" stroke-width="3" />
+
+            <rect x="58" y="46" width="84" height="50" rx="18" fill="url(#vigiVisorGrad)" />
+
+            <g class="vigi-eye-blink">
+              <circle cx="80" cy="67" r="9.5" fill="#38BDF8" />
+              <circle cx="83" cy="64" r="3.2" fill="#FFFFFF" />
+              <circle cx="120" cy="67" r="9.5" fill="#38BDF8" />
+              <circle cx="123" cy="64" r="3.2" fill="#FFFFFF" />
+            </g>
+
+            <circle cx="67" cy="79" r="3.5" fill="#FB923C" opacity="0.7" />
+            <circle cx="133" cy="79" r="3.5" fill="#FB923C" opacity="0.7" />
+
+            <g class="vigi-mouth">
+              <rect class="vigi-mouth-bar" x="85" y="81" width="5" height="7" rx="2.5" fill="#8CE619" />
+              <rect class="vigi-mouth-bar" x="93" y="79" width="5" height="10" rx="2.5" fill="#8CE619" />
+              <rect class="vigi-mouth-bar" x="101" y="79" width="5" height="10" rx="2.5" fill="#8CE619" />
+              <rect class="vigi-mouth-bar" x="109" y="81" width="5" height="7" rx="2.5" fill="#8CE619" />
+            </g>
+
+            <rect x="86" y="108" width="28" height="10" rx="4" fill="#0B1E3D" />
+            <rect x="56" y="116" width="88" height="68" rx="24" fill="url(#vigiBodyGrad)" stroke="#0B1E3D" stroke-width="4" />
+
+            <rect x="74" y="130" width="52" height="36" rx="12" fill="#0B1E3D" />
+            <path d="M86 139 L100 158 L114 139" fill="none" stroke="#8CE619" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="115" cy="138" r="3.2" fill="#F59E0B" />
+
+            <path d="M56 132 C38 136 34 156 44 166" fill="none" stroke="#0B1E3D" stroke-width="11" stroke-linecap="round" />
+            <path d="M56 132 C38 136 34 156 44 166" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <circle cx="45" cy="167" r="7.5" fill="#22A447" stroke="#0B1E3D" stroke-width="3" />
+
+            <g class="vigi-arm-wave">
+              <path d="M144 130 C166 118 174 98 168 82" fill="none" stroke="#0B1E3D" stroke-width="11" stroke-linecap="round" />
+              <path d="M144 130 C166 118 174 98 168 82" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+              <circle cx="167" cy="80" r="8.5" fill="#8CE619" stroke="#0B1E3D" stroke-width="3" />
+            </g>
+          </svg>
+          <span class="vigi-nameplate">Vigi &bull; Interactive STEM Host</span>
+        </div>
+
+        <div class="vigi-speech-card">
+          <div class="vigi-speech-header">
+            <span id="vigiWelcomeHeading" class="vigi-greeting-title">Namaste &amp; Welcome to Vigyantra!</span>
+            <div class="vigi-voice-controls">
+              <button id="welcomeVoiceBtn" class="voice-toggle-btn" type="button">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                Hear Vigi Speak
+              </button>
+              <select id="vigiVoiceSelect" class="voice-accent-select" aria-label="Select Female Voice">
+                <option value="">Auto Female Voice</option>
+              </select>
+            </div>
+          </div>
+          <p id="vigiTypedText" class="vigi-typed-text"></p>
+          <div class="vigi-choices">
+            <button id="choicePrincipal" class="vigi-choice-btn primary" type="button">School Principal / Management</button>
+            <button id="choiceKid" class="vigi-choice-btn" type="button">Student / Kid Explorer</button>
+            <button id="choiceTour" class="vigi-choice-btn" type="button">Start Guided Tour</button>
+            <button id="choiceExplore" class="vigi-choice-btn" type="button">Explore Website</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SOCIETY AFFILIATION & DIRECT CONTACT RIBBON (Clean Text, No Repeated Logo)
+       ====================================================================== -->
+  <div class="society-ribbon">
+    <div class="container society-ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-text">
+          An Educational Initiative of <strong>Sri Lakshmi Suma Educational Society</strong> &mdash; <em>Educate &bull; Empower &bull; Excel</em>
+        </span>
+      </div>
+      <div class="ribbon-right">
+        <a href="tel:+919591817004" style="color: #FFD166; font-weight: 700;">+91 95918-17004</a>
+        <a href="mailto:vigyantra27@gmail.com" style="color: #F7FAFC;">vigyantra27@gmail.com</a>
+        <button id="replayIntroTopBtn" class="ribbon-action" type="button">Meet Vigi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY HEADER NAVIGATION (Single Clean Brand Lockup)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Vigyantra Home">
+        <div class="brand-mark-box">
+          <img src="assets/vigyantra-mark.png" alt="Vigyantra Emblem" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">VIGYANTRA</span>
+          <span class="brand-sub">Engineering Minds. Creating Futures.</span>
+        </div>
+      </a>
+
+      <nav id="mainNavLinks" class="nav-links" aria-label="Primary Navigation">
+        <a href="#programs">Expertise</a>
+        <a href="#about">Vision</a>
+        <a href="#projects">Projects</a>
+        <a href="#schools">For Schools</a>
+        <a href="#society">Our Society</a>
+        <a href="#demo">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="startPresentationBtn" class="btn btn-amber btn-sm btn-presentation-desktop" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Presentation Mode
+        </button>
+        <button id="navBookDemoBtn" class="btn btn-orange btn-sm btn-demo-desktop" type="button">Book Free Demo</button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ====================================================================
+         SLIDE 1 / ASYMMETRIC SPLIT-BLOCK DYNAMIC HERO SLIDER
+         ==================================================================== -->
+    <section id="hero" class="hero hero-split" data-slide-title="Welcome to Vigyantra">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-slide-controls" role="tablist" aria-label="Hero showcase highlights">
+            <button class="hero-slide-pill active" data-hero-slide="0" role="tab" aria-selected="true" type="button">
+              <span class="pill-idx">01</span> School STEM Labs
+            </button>
+            <button class="hero-slide-pill" data-hero-slide="1" role="tab" aria-selected="false" type="button">
+              <span class="pill-idx">02</span> Aero &amp; Drones
+            </button>
+            <button class="hero-slide-pill" data-hero-slide="2" role="tab" aria-selected="false" type="button">
+              <span class="pill-idx">03</span> Student Projects
+            </button>
+          </div>
+
+          <span id="heroTagline" class="hero-tagline-accent">Building Skills Today &bull; Shaping Innovators Tomorrow</span>
+          <h1 id="heroTitle">Where Curiosity Meets Technology, and Innovation Takes Flight.</h1>
+
+          <p id="heroLead" class="hero-lead">
+            <strong>Vigyantra</strong> empowers school students from Grades 3 to 12 through hands-on <strong>Robotics &amp; Automation, Aero Physics, Drones, Electronics &amp; IoT, 3D Printing, Python &amp; AI</strong>, and end-to-end <strong>Student Project Support</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <button id="heroRegisterBtn" class="btn btn-orange" type="button">
+              Register for Free Demo
+            </button>
+            <button id="heroPresentationBtn" class="btn btn-navy" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              School Presentation
+            </button>
+            <a id="heroBrochureBtn" href="assets/Vigyantra-Official-Brochure.pdf" download="Vigyantra-Official-Brochure.pdf" class="btn btn-outline">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Brochure (PDF)
+            </a>
+          </div>
+
+          <div class="hero-pillars-strip" aria-label="Quick jump to Vigyantra expertise areas">
+            <button class="pillar-chip robotics" data-jump-pillar="robotics" type="button">Robotics &amp; Automation</button>
+            <button class="pillar-chip aero" data-jump-pillar="aerophysics" type="button">Aero Physics</button>
+            <button class="pillar-chip drones" data-jump-pillar="drones" type="button">Drones</button>
+            <button class="pillar-chip iot" data-jump-pillar="iot" type="button">Electronics &amp; IoT</button>
+            <button class="pillar-chip print3d" data-jump-pillar="printing3d" type="button">3D Printing</button>
+            <button class="pillar-chip pythonai" data-jump-pillar="pythonai" type="button">Python &amp; AI</button>
+          </div>
+        </div>
+
+        <div class="hero-visual-stack">
+          <div class="hero-photo-frame">
+            <img id="heroSlideImg" src="assets/hero-lab.jpg" alt="School students happily building robots, flying a mini drone, and 3D printing gears in a Vigyantra STEM lab" />
+            <div class="hero-photo-caption-bar">
+              <strong id="heroSlideCaption">Live Robotics, Drone &amp; 3D Printing Campus Lab</strong>
+              <span id="heroSlideBadge">GRADES 3&ndash;12</span>
+            </div>
+          </div>
+          <div class="hero-float-note">
+            <div class="hero-stat-tile">
+              <strong data-count="6" data-suffix=" Core Labs">6 Core Labs</strong>
+              <span>Robotics, Drones, AI &amp; 3D</span>
+            </div>
+            <div class="hero-stat-tile">
+              <strong data-count="32" data-suffix="+ Sessions">32+ Sessions</strong>
+              <span>Grades 3&ndash;12 Programmes</span>
+            </div>
+            <div class="hero-stat-tile">
+              <strong data-count="100" data-suffix="% Hands-On">100% Hands-On</strong>
+              <span>Student Project Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ORBITRON TECHNOLOGY TICKER (Accent Typography Strip)
+         ==================================================================== -->
+    <div class="tech-ticker" aria-label="Core Technologies: Robotics, Drones, Aero Physics, Electronics & IoT, 3D Printing, Python & AI">
+      <div class="tech-ticker-track">
+        <span>ROBOTICS &amp; AUTOMATION</span><span class="tech-ticker-dot">&bull;</span>
+        <span>DRONES</span><span class="tech-ticker-dot gold">&bull;</span>
+        <span>AERO PHYSICS</span><span class="tech-ticker-dot sky">&bull;</span>
+        <span>ELECTRONICS &amp; IOT</span><span class="tech-ticker-dot">&bull;</span>
+        <span>3D PRINTING</span><span class="tech-ticker-dot gold">&bull;</span>
+        <span>PYTHON &amp; AI</span><span class="tech-ticker-dot sky">&bull;</span>
+        <span>STUDENT PROJECTS</span><span class="tech-ticker-dot">&bull;</span>
+        <span aria-hidden="true">ROBOTICS &amp; AUTOMATION</span><span class="tech-ticker-dot" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">DRONES</span><span class="tech-ticker-dot gold" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">AERO PHYSICS</span><span class="tech-ticker-dot sky" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">ELECTRONICS &amp; IOT</span><span class="tech-ticker-dot" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">3D PRINTING</span><span class="tech-ticker-dot gold" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">PYTHON &amp; AI</span><span class="tech-ticker-dot sky" aria-hidden="true">&bull;</span>
+        <span aria-hidden="true">STUDENT PROJECTS</span><span class="tech-ticker-dot" aria-hidden="true">&bull;</span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SLIDE 2 / 01: OUR CORE AREAS OF EXPERTISE (6 INTERACTIVE DOMAINS)
+         ==================================================================== -->
+    <section id="programs" class="band band-mint" data-slide-title="Core Areas of Expertise">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker"><span class="section-index">01</span> Our Core Areas of Expertise</span>
+          <h2>Six Worlds of Future Technology</h2>
+          <p>
+            From understanding fundamental electronic circuits to developing intelligent robotic systems, exploring aerodynamics, flying drones, coding in Python &amp; AI, and 3D printing prototypes &mdash; Vigyantra creates an engaging learning environment where imagination meets engineering.
+          </p>
+        </div>
+
+        <div class="pillar-tabs" role="tablist" aria-label="Vigyantra Core Areas of Expertise">
+          <button class="pillar-tab-btn" role="tab" aria-selected="true" data-pillar="robotics" type="button">Robotics &amp; Automation</button>
+          <button class="pillar-tab-btn" role="tab" aria-selected="false" data-pillar="aerophysics" type="button">Aero Physics</button>
+          <button class="pillar-tab-btn" role="tab" aria-selected="false" data-pillar="drones" type="button">Drones</button>
+          <button class="pillar-tab-btn" role="tab" aria-selected="false" data-pillar="iot" type="button">Electronics &amp; IoT</button>
+          <button class="pillar-tab-btn" role="tab" aria-selected="false" data-pillar="printing3d" type="button">3D Printing</button>
+          <button class="pillar-tab-btn" role="tab" aria-selected="false" data-pillar="pythonai" type="button">Python &amp; AI</button>
+        </div>
+
+        <div id="pillarStage" class="pillar-stage" role="tabpanel">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Live Grade Filter Bar + Visual Age-Tagged Course Cards -->
+        <div class="course-filter-bar">
+          <div>
+            <h3 style="font-size: 1.35rem;">Popular School Programmes</h3>
+            <p style="font-size: 0.88rem;">Filter by grade band or click any programme card to inspect its detailed syllabus above.</p>
+          </div>
+          <div class="course-filter-pills" role="group" aria-label="Filter courses by grade">
+            <button class="course-filter-btn active" data-grade-filter="all" type="button">All Grades</button>
+            <button class="course-filter-btn" data-grade-filter="junior" type="button">Grades 3&ndash;5</button>
+            <button class="course-filter-btn" data-grade-filter="middle" type="button">Grades 6&ndash;8</button>
+            <button class="course-filter-btn" data-grade-filter="senior" type="button">Grades 9&ndash;12</button>
+          </div>
+        </div>
+
+        <div class="visual-course-grid" aria-label="Visual catalog of all 6 Vigyantra programmes">
+          <button class="course-card active" data-pillar="robotics" data-grades="junior middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/robotics-lab-hd.jpg" alt="Robotics and Automation hands-on school course" />
+              <span class="course-grade-tag">Grades 3&ndash;12</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Robotics &amp; Automation</h3>
+              <p>Autonomous rovers, ultrasonic &amp; IR sensors, mechanical arms, and intelligent automation.</p>
+              <div class="course-card-meta">
+                <span>Level 1&ndash;3 &bull; 32+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="course-card" data-pillar="aerophysics" data-grades="junior middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/courtyard-flight-lab.jpg" alt="Aero Physics gliders and flight science course" />
+              <span class="course-grade-tag" style="background: #0284C7;">Grades 3&ndash;10</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Aero Physics</h3>
+              <p>Science of flight, aerodynamics, airfoil design, balsa gliders, and propulsion physics.</p>
+              <div class="course-card-meta">
+                <span>Level 1&ndash;2 &bull; 24+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="course-card" data-pillar="drones" data-grades="middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/drones-lab-hd.jpg" alt="Educational Drones and UAV programming course" />
+              <span class="course-grade-tag" style="background: #D97706;">Grades 6&ndash;12</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Drones &amp; UAV Technology</h3>
+              <p>Safe prop-guarded micro-drones, flight principles, assembly, and autonomous missions.</p>
+              <div class="course-card-meta">
+                <span>Level 2&ndash;3 &bull; 28+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="course-card" data-pillar="iot" data-grades="middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/iot-lab-hd.jpg" alt="Electronics and IoT circuits and sensors course" />
+              <span class="course-grade-tag" style="background: #0D9488;">Grades 6&ndash;12</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Electronics &amp; IoT</h3>
+              <p>Circuits, Arduino &amp; ESP32 microcontrollers, smart sensors, and connected campus automation.</p>
+              <div class="course-card-meta">
+                <span>Level 1&ndash;3 &bull; 32+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="course-card" data-pillar="printing3d" data-grades="junior middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/printing3d-lab-hd.jpg" alt="3D Design and 3D Printing maker course" />
+              <span class="course-grade-tag" style="background: #EA580C;">Grades 4&ndash;12</span>
+            </div>
+            <div class="course-card-body">
+              <h3>3D Design &amp; 3D Printing</h3>
+              <p>3D CAD modeling, slicing, eco-PLA fabrication, and custom robot &amp; science prototypes.</p>
+              <div class="course-card-meta">
+                <span>Level 1&ndash;3 &bull; 24+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="course-card" data-pillar="pythonai" data-grades="middle senior" type="button">
+            <div class="course-card-thumb">
+              <img src="assets/python-ai-lab-hd.jpg" alt="Python Programming and Artificial Intelligence course" />
+              <span class="course-grade-tag" style="background: #1D4ED8;">Grades 6&ndash;12</span>
+            </div>
+            <div class="course-card-body">
+              <h3>Python &amp; Artificial Intelligence</h3>
+              <p>Python coding, logical thinking, vision AI hand-tracking, and smart robotics integration.</p>
+              <div class="course-card-meta">
+                <span>Level 1&ndash;3 &bull; 36+ Hrs</span>
+                <span class="course-card-cta">Explore &rarr;</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" style="background: #EDF8F0;" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,18 C360,48 1080,-6 1440,24 L1440,48 L0,48 Z" fill="#FFFFFF"/></svg>
+    </div>
+
+    <!-- ====================================================================
+         SLIDE 3 / 02: ABOUT VIGYANTRA — VISION, MISSION & WHY VIGYANTRA
+         ==================================================================== -->
+    <section id="about" class="band" data-slide-title="About, Vision & Mission">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker"><span class="section-index">02</span> About Vigyantra</span>
+          <h2>Empowering the Innovators of Tomorrow</h2>
+          <p>
+            Education goes beyond textbooks and theoretical concepts &mdash; we bridge the gap between classroom learning and real-world technological applications.
+          </p>
+        </div>
+
+        <div class="about-vm-grid">
+          <div class="about-story-card">
+            <div>
+              <h3 style="font-size: 1.4rem; margin-bottom: 12px;">Experiential, Activity-Based &amp; Project-Oriented Learning</h3>
+              <p style="font-size: 0.97rem; line-height: 1.72; margin-bottom: 14px;">
+                <strong>Vigyantra</strong> is dedicated to advancing school education through Robotics &amp; Automation, Aero Physics, Drone Technology, Electronics &amp; IoT, 3D Printing, Python, Artificial Intelligence, and Emerging Technologies.
+              </p>
+              <p style="font-size: 0.97rem; line-height: 1.72;">
+                Through structured learning programmes, hands-on experimentation, practical demonstrations, and guided project development, we nurture curiosity, strengthen problem-solving abilities, encourage critical thinking, and build an innovation-driven mindset.
+              </p>
+            </div>
+
+            <div class="commitment-quote">
+              <strong>Our Commitment</strong>
+              <p style="font-size: 0.94rem; color: var(--ink-primary); font-weight: 600;">
+                &ldquo;We aim to bridge the gap between academic learning and practical technological knowledge by providing students with opportunities to explore, experiment, create, and innovate.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <div class="vm-stack">
+            <div class="vm-card vision">
+              <span class="section-kicker" style="color: #0369A1; margin-bottom: 6px;">Our Vision</span>
+              <h3>Future-Ready Technologists</h3>
+              <p style="font-size: 0.95rem; line-height: 1.68;">
+                To create a generation of innovative thinkers, skilled problem-solvers, and future-ready technologists who can confidently transform ideas into solutions and contribute meaningfully to society.
+              </p>
+            </div>
+
+            <div class="vm-card mission">
+              <span class="section-kicker" style="color: #B45309; margin-bottom: 6px;">Our Mission</span>
+              <h3>Accessible, Industry-Relevant STEM</h3>
+              <p style="font-size: 0.95rem; line-height: 1.68;">
+                To make technology education accessible, engaging, and industry-relevant through experiential learning, practical training, innovative curriculum development, and hands-on engineering experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-vigy-box">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+            <h3 style="font-size: 1.45rem;">Why Vigyantra?</h3>
+            <span class="font-orbitron" style="font-size: 0.76rem; color: var(--vigy-green-dark); letter-spacing: 0.08em;">BUILDING SKILLS TODAY &bull; SHAPING INNOVATORS TOMORROW</span>
+          </div>
+
+          <div class="why-vigy-grid">
+            <div class="why-item">
+              <span class="why-num">01</span>
+              <span>Practical, experiential, and activity-based learning.</span>
+            </div>
+            <div class="why-item">
+              <span class="why-num">02</span>
+              <span>Structured programmes designed for different age groups.</span>
+            </div>
+            <div class="why-item">
+              <span class="why-num">03</span>
+              <span>Exposure to modern engineering and emerging technologies.</span>
+            </div>
+            <div class="why-item">
+              <span class="why-num">04</span>
+              <span>Industry-oriented technical knowledge and project development.</span>
+            </div>
+            <div class="why-item">
+              <span class="why-num">05</span>
+              <span>Dedicated trainer support and institutional collaboration.</span>
+            </div>
+            <div class="why-item">
+              <span class="why-num">06</span>
+              <span>Focus on creativity, critical thinking, and problem-solving.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Workshop & Hardware Kits Photo Strip (From Official Brochure) -->
+        <div class="real-gallery-box reveal">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap;">
+            <div>
+              <span class="section-kicker" style="margin-bottom: 4px;">Real Classrooms &amp; Working Hardware</span>
+              <h3 style="font-size: 1.45rem;">Inside a Vigyantra Hands-On STEM Session</h3>
+            </div>
+            <span style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 600;">Authentic workshop moments &amp; student-built robotics kits</span>
+          </div>
+
+          <div class="real-gallery-grid">
+            <figure class="real-photo-card" style="margin: 0;">
+              <img src="assets/real-workshop.jpg" alt="Indian school students and Vigyantra mentors collaborating in a live STEM robotics workshop" />
+              <figcaption class="real-photo-caption">
+                <strong>Mentor-Guided School STEM Workshop</strong>
+                <span>Students coding &amp; assembling robotics and drone models with Vigyantra trainers</span>
+              </figcaption>
+            </figure>
+            <figure class="real-photo-card" style="margin: 0;">
+              <img src="assets/real-rover-build.jpg" alt="Student wiring a real yellow-wheeled robotic rover chassis with sensors and motors" />
+              <figcaption class="real-photo-caption">
+                <strong>Hands-On Robotics Wiring</strong>
+                <span>Real DC gear motors, jumper circuits &amp; sensor calibration by students</span>
+              </figcaption>
+            </figure>
+            <figure class="real-photo-card" style="margin: 0;">
+              <img src="assets/real-ultrasonic-bot.jpg" alt="Completed autonomous ultrasonic obstacle-avoiding robot rover built by students" style="object-position: center center;" />
+              <figcaption class="real-photo-caption">
+                <strong>Autonomous Ultrasonic Rover</strong>
+                <span>Working obstacle-avoiding prototype ready for school science expos</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 4 / 03: STUDENT PROJECT SUPPORT & INTERACTIVE IDEA BUILDER
+         ==================================================================== -->
+    <section id="projects" class="band band-amber" data-slide-title="Student Project Support">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker"><span class="section-index">03</span> Guided Project Development</span>
+          <h2>Dedicated Support for School Projects, Science Fairs &amp; Competitions</h2>
+          <p>
+            Beyond regular classes, Vigyantra mentors students one-on-one to transform creative classroom ideas into working hardware &amp; software prototypes for school exhibitions, INSPIRE Awards, ATL marathons, and national competitions.
+          </p>
+        </div>
+
+        <!-- Horizontal Student Projects Showcase Carousel (Roboprenr-Inspired) -->
+        <div class="project-carousel-wrap reveal">
+          <div class="carousel-head-row">
+            <div>
+              <h3 style="font-size: 1.38rem;">Featured Student Prototype Showcase</h3>
+              <p style="font-size: 0.9rem;">Scroll through real STEM prototypes students build &mdash; click <strong>Take a Look</strong> to inspect components &amp; outcomes.</p>
+            </div>
+            <div class="carousel-nav-btns">
+              <button id="projCarouselPrev" class="carousel-arrow-btn" type="button" aria-label="Previous projects">&larr;</button>
+              <button id="projCarouselNext" class="carousel-arrow-btn" type="button" aria-label="Next projects">&rarr;</button>
+            </div>
+          </div>
+
+          <div id="projectCarouselTrack" class="project-carousel-track">
+            <article class="showcase-proj-card">
+              <img src="assets/real-ultrasonic-bot.jpg" alt="Autonomous Ultrasonic Obstacle-Avoiding Rover" style="object-position: center center;" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">ROBOTICS &bull; GRADES 6&ndash;9</span>
+                <h4>Autonomous Ultrasonic Rover</h4>
+                <div class="showcase-proj-foot">
+                  <span>Arduino + Ultrasonic</span>
+                  <button class="take-look-btn" data-project-modal="rover" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-proj-card">
+              <img src="assets/student-projects.jpg" alt="IoT Self-Watering Smart Greenhouse" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">ELECTRONICS &amp; IOT &bull; GRADES 6&ndash;10</span>
+                <h4>IoT Smart Greenhouse</h4>
+                <div class="showcase-proj-foot">
+                  <span>ESP32 + Soil Sensors</span>
+                  <button class="take-look-btn" data-project-modal="greenhouse" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-proj-card">
+              <img src="assets/printing3d-lab-hd.jpg" alt="3D-Printed Mechanical Gear Train and Rover Parts" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">3D PRINTING &bull; GRADES 5&ndash;10</span>
+                <h4>3D-Printed Gear &amp; Rover Kit</h4>
+                <div class="showcase-proj-foot">
+                  <span>CAD + Eco-PLA</span>
+                  <button class="take-look-btn" data-project-modal="gear3d" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-proj-card">
+              <img src="assets/python-ai-lab-hd.jpg" alt="Python AI Hand-Gesture Controlled Robot" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">PYTHON &amp; AI &bull; GRADES 8&ndash;12</span>
+                <h4>AI Hand-Gesture Control Bot</h4>
+                <div class="showcase-proj-foot">
+                  <span>Python + Vision AI</span>
+                  <button class="take-look-btn" data-project-modal="gestureai" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-proj-card">
+              <img src="assets/courtyard-flight-lab.jpg" alt="Aerophysics Balsa Glider and Micro-Drone Mission" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">AERO &amp; DRONES &bull; GRADES 6&ndash;12</span>
+                <h4>Courtyard Glider &amp; Waypoint UAV</h4>
+                <div class="showcase-proj-foot">
+                  <span>Airfoil + Micro-Drone</span>
+                  <button class="take-look-btn" data-project-modal="uavmission" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="showcase-proj-card">
+              <img src="assets/robotics-lab-hd.jpg" alt="4-DOF Robotic Sorting Arm" />
+              <div class="showcase-proj-body">
+                <span class="showcase-proj-eyebrow">AUTOMATION &bull; GRADES 7&ndash;12</span>
+                <h4>4-DOF Robotic Sorting Arm</h4>
+                <div class="showcase-proj-foot">
+                  <span>Servos + Sensors</span>
+                  <button class="take-look-btn" data-project-modal="robotarm" type="button">Take a Look &rarr;</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="projects-layout">
+          <div>
+            <div class="projects-photo-card">
+              <img src="assets/student-projects.jpg" alt="School students presenting a 3D-printed Mars rover, IoT smart greenhouse, and robotic arm at a school science exhibition" />
+            </div>
+
+            <div class="project-steps-list">
+              <div class="step-box">
+                <span class="step-num">STEP 01</span>
+                <h4>Idea &amp; Problem Discovery</h4>
+                <p>Mentors guide students to choose meaningful real-world school, farm, safety, or space challenges.</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">STEP 02</span>
+                <h4>Circuit, CAD &amp; Coding</h4>
+                <p>Guided wiring, sensor calibration, Python/AI code, and 3D-printed custom parts.</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">STEP 03</span>
+                <h4>Prototype Testing</h4>
+                <p>Safe hardware troubleshooting until every robot, sensor, or glider runs reliably.</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">STEP 04</span>
+                <h4>Stage &amp; Pitch Coaching</h4>
+                <p>Students practice explaining their science clearly to judges, principals, and parents.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-builder">
+            <span class="section-kicker" style="color: var(--print-coral);">Interactive Maker Studio</span>
+            <h3>Explore a Student Project Blueprint</h3>
+            <p style="margin-top: 8px; font-size: 0.94rem;">
+              Select a technology and a real-world mission to preview a working prototype students build with Vigyantra mentors.
+            </p>
+
+            <span class="builder-label">1. Choose a Technology</span>
+            <div id="builderTechOptions" class="builder-options">
+              <button class="builder-pill selected" data-tech="robotics" type="button">Robotics</button>
+              <button class="builder-pill" data-tech="drones" type="button">Drones &amp; Aero</button>
+              <button class="builder-pill" data-tech="iot" type="button">Electronics &amp; IoT</button>
+              <button class="builder-pill" data-tech="printing3d" type="button">3D Printing</button>
+              <button class="builder-pill" data-tech="pythonai" type="button">Python &amp; AI</button>
+            </div>
+
+            <span class="builder-label">2. Choose a Real-World Mission</span>
+            <div id="builderMissionOptions" class="builder-options">
+              <button class="builder-pill selected" data-mission="campus" type="button">Smart School</button>
+              <button class="builder-pill" data-mission="nature" type="button">Green Earth</button>
+              <button class="builder-pill" data-mission="space" type="button">Space &amp; Rescue</button>
+            </div>
+
+            <div id="blueprintResult" class="blueprint-result" aria-live="polite">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="#demo" class="btn btn-primary btn-sm">Request Project Mentorship</a>
+              <button id="vigiReadBlueprintBtn" class="btn btn-outline btn-sm" type="button">Ask Vigi to Explain</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" style="background: #FEF6E8;" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,16 C420,48 1020,-8 1440,22 L1440,48 L0,48 Z" fill="#081730"/></svg>
+    </div>
+
+    <!-- ====================================================================
+         SLIDE 5 / 04: FOR SCHOOLS & MANAGEMENT (EXECUTIVE PRESENTATION BAND)
+         ==================================================================== -->
+    <section id="schools" class="band band-navy" data-slide-title="For Schools & Management">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" style="color: #B4F868;"><span class="section-index">04</span> Institutional Collaboration</span>
+          <h2>Turnkey STEM Excellence for Your Campus</h2>
+          <p>
+            Partner with Vigyantra to create an inspiring learning environment where students become confident innovators, creative thinkers, and future-ready professionals &mdash; with dedicated trainer support, kits, curriculum, and annual school expos.
+          </p>
+        </div>
+
+        <div>
+          <div class="grade-switcher" role="tablist" aria-label="Grade level tracks">
+            <button class="grade-btn active" data-grade="junior" role="tab" aria-selected="true" type="button">Grades 3&ndash;5 &bull; Explorers</button>
+            <button class="grade-btn" data-grade="middle" role="tab" aria-selected="false" type="button">Grades 6&ndash;8 &bull; Builders</button>
+            <button class="grade-btn" data-grade="senior" role="tab" aria-selected="false" type="button">Grades 9&ndash;12 &bull; Innovators</button>
+          </div>
+
+          <div id="gradePanel" class="grade-panel">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Dynamic Interactive School Lab Planner (Live Estimator for Principals) -->
+        <div class="lab-planner-box reveal">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap;">
+            <div>
+              <span class="section-kicker" style="color: #FFD166; margin-bottom: 4px;">Interactive Campus Lab Estimator</span>
+              <h3 style="font-size: 1.45rem; color: #FFFFFF;">Configure a STEM Lab for Your School Strength</h3>
+            </div>
+            <span style="font-size: 0.84rem; color: var(--ink-on-dark-muted);">Slide to preview recommended kits, hardware &amp; student output</span>
+          </div>
+
+          <div class="lab-planner-grid">
+            <div>
+              <div class="planner-control">
+                <div class="planner-control-head">
+                  <label for="studentSlider">Participating Students (Grades 3&ndash;12)</label>
+                  <span id="studentSliderVal" class="planner-value-pill">450 Students</span>
+                </div>
+                <input id="studentSlider" class="planner-slider" type="range" min="100" max="1500" step="50" value="450" />
+              </div>
+
+              <div class="planner-control">
+                <div class="planner-control-head">
+                  <label for="hoursSlider">Weekly Practical Sessions per Batch</label>
+                  <span id="hoursSliderVal" class="planner-value-pill">2 Sessions / Week</span>
+                </div>
+                <input id="hoursSlider" class="planner-slider" type="range" min="1" max="4" step="1" value="2" />
+              </div>
+            </div>
+
+            <div class="planner-metrics" aria-live="polite">
+              <div class="planner-metric-card">
+                <strong id="estKits">15 Kits</strong>
+                <span>Robotics &amp; IoT Workstations</span>
+              </div>
+              <div class="planner-metric-card">
+                <strong id="estHardware">2 Printers + 4 Drones</strong>
+                <span>3D Print &amp; Safe Micro-UAVs</span>
+              </div>
+              <div class="planner-metric-card">
+                <strong id="estProjects">90+ Builds</strong>
+                <span>Student Prototypes / Year</span>
+              </div>
+              <div class="planner-metric-card">
+                <strong id="estMentors">2 Mentors</strong>
+                <span>Dedicated Vigyantra Trainers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <h3 style="font-size: 1.6rem; color: #FFFFFF; margin-bottom: 6px;">Flexible School Partnership Models</h3>
+          <p>Choose the engagement format that best fits your school's academic calendar and vision.</p>
+        </div>
+
+        <div class="models-grid">
+          <article class="model-card featured">
+            <div>
+              <span class="model-tag" style="background: var(--drone-amber-soft); color: #B45309;">Most Popular for Schools</span>
+              <h3>Turnkey Vigyantra Innovation Lab</h3>
+              <p>A dedicated, branded Robotics, Drone, IoT, AI &amp; 3D Printing Lab established inside your campus.</p>
+              <ul class="model-list">
+                <li>&#10003; Complete robotics kits, 3D printer, IoT sensors &amp; safe micro-drones</li>
+                <li>&#10003; Weekly timetabled hands-on classes by Vigyantra mentors</li>
+                <li>&#10003; Year-round student project support &amp; lab maintenance</li>
+                <li>&#10003; Annual Vigyantra School Robotics &amp; Science Expo</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-navy" data-select-model="Turnkey Vigyantra Innovation Lab">Choose This Model</a>
+          </article>
+
+          <article class="model-card">
+            <div>
+              <span class="model-tag" style="background: var(--vigy-green-soft); color: var(--vigy-green-dark);">Plug &amp; Play Program</span>
+              <h3>Weekly On-Campus STEM Club</h3>
+              <p>Bring our trainers and portable maker kits to your school every week &mdash; zero capital setup required.</p>
+              <ul class="model-list">
+                <li>&#10003; 32+ structured hands-on sessions per academic year</li>
+                <li>&#10003; Covers Robotics, Aero Physics, Drones, IoT, Python &amp; 3D Design</li>
+                <li>&#10003; Student progress portfolios &amp; completion certificates</li>
+                <li>&#10003; Ideal for CBSE, ICSE &amp; State Board schools</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-outline" data-select-model="Weekly On-Campus STEM Club">Choose This Model</a>
+          </article>
+
+          <article class="model-card">
+            <div>
+              <span class="model-tag" style="background: var(--aero-blue-soft); color: #0369A1;">Competition &amp; Expo Ready</span>
+              <h3>Project &amp; Bootcamp Mentorship</h3>
+              <p>Focused bootcamps and 1-on-1 student project guidance for science fairs, ATL, and national contests.</p>
+              <ul class="model-list">
+                <li>&#10003; 3-day to 2-week intensive Robotics, Drone, Python &amp; 3D camps</li>
+                <li>&#10003; Dedicated hardware mentoring for student project teams</li>
+                <li>&#10003; Custom 3D printing &amp; prototyping lab access</li>
+                <li>&#10003; Showcase day presentation for parents &amp; management</li>
+              </ul>
+            </div>
+            <a href="#demo" class="btn btn-outline" data-select-model="Project & Bootcamp Mentorship">Choose This Model</a>
+          </article>
+        </div>
+
+        <!-- Principal's Quick FAQ Accordion -->
+        <div class="faq-box reveal">
+          <span class="section-kicker" style="color: #B4F868; margin-bottom: 6px;">Quick Answers for Principals &amp; Management</span>
+          <h3 style="font-size: 1.55rem; color: #FFFFFF;">Frequently Asked Questions by School Leadership</h3>
+
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span>Are drones, 3D printers, and electronics kits completely safe for school students?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" style="max-height: 240px;">
+                <div class="faq-answer-inner">
+                  Yes. Every Vigyantra session follows strict school safety protocols: prop-guarded indoor micro-drones, enclosed non-toxic eco-PLA desktop 3D printers, low-voltage DC electronics (3.3V–9V), and supervised small-group mentor ratios.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>Does our school need to hire new STEM teachers or add workload to existing staff?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Not at all. Vigyantra provides dedicated trained STEM instructors, structured grade-wise lesson plans, student kits, and end-to-end project guidance &mdash; requiring zero extra preparation from your existing school faculty.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How does Vigyantra align with NEP 2020, Atal Tinkering Labs (ATL), and our weekly timetable?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Our experiential, project-based curriculum maps directly to NEP 2020's emphasis on coding, design thinking, and hands-on vocational STEM skills. Sessions fit smoothly into 1&ndash;2 activity periods per week without disturbing exam schedules.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How does partnering with Vigyantra showcase our school to parents and boost admissions?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  We organize an annual Vigyantra Robotics &amp; Innovation Expo on campus where students demonstrate their working robots, drones, IoT systems, and 3D-printed inventions live to parents, along with completion certificates and competition mentorship.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What happens if kit components wear out or need maintenance during the academic year?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Our team handles preventive hardware maintenance, calibration, filament replenishment guidance, and kit management so your Innovation Lab stays operational and spotless throughout the year.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 6 / 05: SRI LAKSHMI SUMA EDUCATIONAL SOCIETY (Honored Emblem Showcase)
+         ==================================================================== -->
+    <section id="society" class="band band-sky" data-slide-title="Sri Lakshmi Suma Educational Society">
+      <div class="container">
+        <div class="society-card">
+          <div class="society-emblem-frame">
+            <img src="assets/society-emblem.png" alt="Sri Lakshmi Suma Educational Society Official Emblem — Knowledge is Power, Educate, Empower, Excel" />
+            <div style="text-align: center;">
+              <strong style="display: block; color: var(--society-navy); font-family: var(--font-primary); font-size: 1.05rem;">Sri Lakshmi Suma Educational Society</strong>
+              <span style="font-size: 0.84rem; color: var(--ink-muted);">Educational Foundation Behind Vigyantra</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="section-kicker" style="color: var(--society-navy);"><span class="section-index">05</span> Our Parent Educational Society</span>
+            <h2>Grounded in Values. Driven by Future Innovation.</h2>
+            <p style="margin-top: 14px; font-size: 1.01rem;">
+              <strong>Vigyantra</strong> operates under the vision and stewardship of <strong>Sri Lakshmi Suma Educational Society</strong> &mdash; committed to nurturing confident, ethical, and future-ready learners across schools.
+            </p>
+            <p style="margin-top: 12px; font-size: 0.97rem;">
+              Guided by the timeless conviction that <em>&ldquo;Knowledge is Power&rdquo;</em>, the society bridges textbook foundations with real-world engineering skills so every student experiences the joy of inventing with their own hands.
+            </p>
+
+            <div class="society-values-row">
+              <div class="value-tile">
+                <strong>Educate</strong>
+                <span>Concept-first clarity in physics, electronics, coding &amp; design.</span>
+              </div>
+              <div class="value-tile">
+                <strong>Empower</strong>
+                <span>Hands-on confidence to build working prototypes &amp; lead teams.</span>
+              </div>
+              <div class="value-tile">
+                <strong>Excel</strong>
+                <span>Shining at school expos, national competitions &amp; STEM careers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider" style="background: #F2F8FE;" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0,22 C380,-4 1040,48 1440,16 L1440,48 L0,48 Z" fill="#EEF9F1"/></svg>
+    </div>
+
+    <!-- ====================================================================
+         SLIDE 7 / 06: LET'S BUILD THE FUTURE TOGETHER — CONTACT & BOOK DEMO
+         ==================================================================== -->
+    <section id="demo" class="band band-demo" data-slide-title="Contact & Book Demo">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker"><span class="section-index">06</span> Partner with Vigyantra</span>
+          <h2>Let's Build the Future Together.</h2>
+          <p>
+            Invite our mentors to your campus for a live demonstration with robots, drones, IoT sensors, Python projects, and 3D-printed creations for your management, teachers, and students.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-box">
+            <h3>Connect Directly with Vigyantra</h3>
+            <p>Reach out by phone, WhatsApp, or email to book a 45-minute live school demonstration and curriculum briefing.</p>
+
+            <div class="direct-contact-list">
+              <a class="direct-contact-item" href="tel:+919591817004">
+                <span class="direct-contact-icon">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <span>
+                  <strong>+91 95918-17004</strong>
+                  <small>Call or WhatsApp for School Presentations</small>
+                </span>
+              </a>
+              <a class="direct-contact-item" href="mailto:vigyantra27@gmail.com">
+                <span class="direct-contact-icon" style="background: var(--vigy-green);">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <span>
+                  <strong>vigyantra27@gmail.com</strong>
+                  <small>Proposals, Lab Setup &amp; Institutional Partnerships</small>
+                </span>
+              </a>
+              <a class="direct-contact-item" href="https://vigyantra.com" target="_blank" rel="noopener noreferrer">
+                <span class="direct-contact-icon" style="background: var(--aero-blue);">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <span>
+                  <strong>vigyantra.com</strong>
+                  <small>Sri Lakshmi Suma Educational Society</small>
+                </span>
+              </a>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919591817004?text=Hello%20Vigyantra%20Team%2C%20we%20would%20like%20to%20schedule%20a%20live%20STEM%20%26%20Robotics%20presentation%20at%20our%20school." target="_blank" rel="noopener noreferrer">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                WhatsApp Us Now
+              </a>
+              <a id="contactBrochureBtn" class="btn btn-amber btn-sm" href="assets/Vigyantra-Official-Brochure.pdf" download="Vigyantra-Official-Brochure.pdf">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Brochure (PDF)
+              </a>
+              <button id="printProposalBtn" class="btn btn-outline btn-sm" type="button" style="background: rgba(255,255,255,0.08); color: #FFFFFF; border-color: rgba(255,255,255,0.28);">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print Summary
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-form-card">
+            <h3 style="margin-bottom: 6px;">Request a Live Campus Presentation</h3>
+            <p style="font-size: 0.92rem; margin-bottom: 20px;">Share your school details and we will prepare a custom Vigyantra demo kit for your visit.</p>
+
+            <form id="demoRequestForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="schoolName">School / Institution Name *</label>
+                  <input id="schoolName" name="schoolName" type="text" placeholder="e.g., Sunrise Public School" required />
+                </div>
+                <div class="form-field">
+                  <label for="contactPerson">Principal / Coordinator Name *</label>
+                  <input id="contactPerson" name="contactPerson" type="text" placeholder="e.g., Dr. K. Rao" required />
+                </div>
+                <div class="form-field">
+                  <label for="contactPhone">Phone / WhatsApp Number *</label>
+                  <input id="contactPhone" name="contactPhone" type="tel" placeholder="+91 95918-17004" required />
+                </div>
+                <div class="form-field">
+                  <label for="contactEmail">School Email</label>
+                  <input id="contactEmail" name="contactEmail" type="email" placeholder="principal@school.edu.in" />
+                </div>
+                <div class="form-field">
+                  <label for="partnershipModel">Interested Program</label>
+                  <select id="partnershipModel" name="partnershipModel">
+                    <option value="Turnkey Vigyantra Innovation Lab">Turnkey Vigyantra Innovation Lab</option>
+                    <option value="Weekly On-Campus STEM Club">Weekly On-Campus STEM Club</option>
+                    <option value="Project & Bootcamp Mentorship">Project &amp; Bootcamp Mentorship</option>
+                    <option value="Live Student Demo Workshop">Live Student Demo Workshop</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="studentCount">Approx. Student Strength</label>
+                  <select id="studentCount" name="studentCount">
+                    <option value="Under 300 Students">Under 300 Students</option>
+                    <option value="300 – 800 Students" selected>300 &ndash; 800 Students</option>
+                    <option value="800 – 1,500 Students">800 &ndash; 1,500 Students</option>
+                    <option value="1,500+ Students">1,500+ Students</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <label for="notes">Focus Areas or Student Project Goals</label>
+                  <textarea id="notes" name="notes" rows="3" placeholder="Tell us if you're interested in Robotics, Drones, Aero Physics, Electronics & IoT, 3D Printing, Python & AI, or Science Fair project mentoring..."></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top: 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary">Confirm Demo Request</button>
+                <span style="font-size: 0.82rem; color: var(--ink-muted);">Or call us directly at <strong>+91 95918-17004</strong>.</span>
+              </div>
+            </form>
+
+            <div id="demoFormSuccess" class="form-success-banner" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER (Single Full Vigyantra Logo)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logos">
+          <img class="vigy" src="assets/vigyantra-logo.png" alt="Vigyantra — Engineering Minds. Creating Futures." />
+        </div>
+        <div style="max-width: 520px;">
+          <strong style="color: #FFFFFF; font-family: var(--font-primary); font-size: 1.02rem;">Vigyantra &mdash; Under Sri Lakshmi Suma Educational Society</strong>
+          <p style="font-size: 0.86rem; margin-top: 6px; color: var(--ink-on-dark-muted);">
+            Robotics &amp; Automation &bull; Aero Physics &bull; Drones &bull; Electronics &amp; IoT &bull; 3D Printing &bull; Python &amp; AI &bull; Student Project Support.
+          </p>
+          <p style="font-size: 0.85rem; margin-top: 8px; color: #FFD166; font-weight: 600;">
+            +91 95918-17004 &nbsp;|&nbsp; vigyantra27@gmail.com &nbsp;|&nbsp; vigyantra.com
+          </p>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>&copy; 2026 Vigyantra &bull; Sri Lakshmi Suma Educational Society. All rights reserved.</span>
+        <span>Building Skills Today. Shaping Innovators Tomorrow.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING VIGI COMPANION DOCK
+       ====================================================================== -->
+  <aside class="vigi-dock" aria-label="Vigi interactive guide">
+    <div id="vigiDockBubble" class="vigi-dock-bubble">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+        <strong style="font-family: var(--font-primary); color: var(--vigy-green-dark);">Vigi Guide</strong>
+        <button id="closeDockBubbleBtn" type="button" style="background: none; border: none; cursor: pointer; font-weight: 800; color: var(--ink-muted);" aria-label="Close message">&times;</button>
+      </div>
+      <p id="vigiDockMessage" style="font-size: 0.86rem; color: var(--ink-primary);"></p>
+      <div class="vigi-dock-bubble-actions">
+        <button id="dockSpeakBtn" class="dock-mini-btn" type="button">Speak</button>
+        <button id="dockPresBtn" class="dock-mini-btn" type="button">Guided Tour</button>
+        <button id="dockReplayBtn" class="dock-mini-btn" type="button">Replay Intro</button>
+      </div>
+    </div>
+
+    <button id="vigiDockTrigger" class="vigi-dock-trigger" type="button" aria-label="Open Vigi STEM Guide">
+      <svg id="vigiMiniSvg" class="vigi-svg mini" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="100" y1="36" x2="100" y2="18" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+        <ellipse cx="100" cy="15" rx="26" ry="6" fill="#38BDF8" />
+        <circle cx="100" cy="15" r="6" fill="#F59E0B" />
+        <rect x="44" y="34" width="112" height="78" rx="28" fill="#7AD918" stroke="#081224" stroke-width="5" />
+        <rect x="58" y="46" width="84" height="52" rx="18" fill="#0B1E3D" />
+        <g class="vigi-eye-blink">
+          <circle cx="80" cy="68" r="10" fill="#38BDF8" />
+          <circle cx="83" cy="65" r="3.5" fill="#FFFFFF" />
+          <circle cx="120" cy="68" r="10" fill="#38BDF8" />
+          <circle cx="123" cy="65" r="3.5" fill="#FFFFFF" />
+        </g>
+        <g class="vigi-mouth">
+          <rect class="vigi-mouth-bar" x="85" y="83" width="5" height="7" rx="2.5" fill="#8CE619" />
+          <rect class="vigi-mouth-bar" x="93" y="81" width="5" height="10" rx="2.5" fill="#8CE619" />
+          <rect class="vigi-mouth-bar" x="101" y="81" width="5" height="10" rx="2.5" fill="#8CE619" />
+          <rect class="vigi-mouth-bar" x="109" y="83" width="5" height="7" rx="2.5" fill="#8CE619" />
+        </g>
+        <rect x="58" y="118" width="84" height="62" rx="22" fill="#FFFFFF" stroke="#081224" stroke-width="5" />
+        <path d="M84 138 L100 160 L116 138" fill="none" stroke="#22A447" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="vigi-dock-label">
+        <strong>Ask Vigi</strong>
+        <span>Interactive Guide</span>
+      </div>
+    </button>
+  </aside>
+
+  <!-- ======================================================================
+       FLOATING BOTTOM-LEFT WHATSAPP QUICK-CHAT & SCROLL-TO-TOP
+       ====================================================================== -->
+  <div class="floating-left-tools" aria-label="Quick contact and scroll utilities">
+    <a class="float-wa-btn" href="https://wa.me/919591817004?text=Hello%20Vigyantra%20Team%2C%20we%20would%20like%20to%20schedule%20a%20live%20STEM%20%26%20Robotics%20demo%20at%20our%20school." target="_blank" rel="noopener noreferrer" aria-label="Chat with Vigyantra on WhatsApp" title="WhatsApp Vigyantra (+91 95918-17004)">
+      <svg style="width: 26px; height: 26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+    <button id="scrollTopBtn" class="float-top-btn" type="button" aria-label="Scroll back to top" title="Back to Top">&uarr;</button>
+  </div>
+
+  <!-- ======================================================================
+       PROJECT SPOTLIGHT MODAL (Opened via "Take a Look" on Project Cards)
+       ====================================================================== -->
+  <div id="projectModalBackdrop" class="quick-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="quick-modal-card">
+      <div class="quick-modal-head">
+        <h3 id="projModalTitle">Student Project Spotlight</h3>
+        <button id="closeProjectModalBtn" class="vigi-welcome-close" type="button" aria-label="Close project preview">Close &times;</button>
+      </div>
+      <div id="projectModalBody" class="quick-modal-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       INSTANT SCHOOL CALLBACK MODAL (Opened via "Book Free Demo" / "Register")
+       ====================================================================== -->
+  <div id="callbackModalBackdrop" class="quick-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cbModalTitle">
+    <div class="quick-modal-card">
+      <div class="quick-modal-head">
+        <div>
+          <span class="font-orbitron" style="font-size: 0.72rem; color: #8CE619; letter-spacing: 0.1em; display: block;">VIGYANTRA &bull; FREE CAMPUS DEMO</span>
+          <h3 id="cbModalTitle">Get Program Details Instantly</h3>
+        </div>
+        <button id="closeCallbackModalBtn" class="vigi-welcome-close" type="button" aria-label="Close callback form">Close &times;</button>
+      </div>
+      <div class="quick-modal-body">
+        <p style="font-size: 0.9rem; margin-bottom: 16px;">Share your school info and our team will connect promptly with a live demo plan and curriculum brochure.</p>
+        <form id="quickCallbackForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="cbName">Principal / Coordinator Name *</label>
+              <input id="cbName" type="text" placeholder="Your full name" required />
+            </div>
+            <div class="form-field">
+              <label for="cbPhone">Phone / WhatsApp *</label>
+              <input id="cbPhone" type="tel" placeholder="+91 95918-17004" required />
+            </div>
+            <div class="form-field">
+              <label for="cbSchool">School Name *</label>
+              <input id="cbSchool" type="text" placeholder="e.g., Horizon Public School" required />
+            </div>
+            <div class="form-field">
+              <label for="cbProgram">Interested Program</label>
+              <select id="cbProgram">
+                <option value="Turnkey Vigyantra Innovation Lab">Turnkey Innovation Lab</option>
+                <option value="Weekly On-Campus STEM Club">Weekly STEM Club</option>
+                <option value="Project & Bootcamp Mentorship">Student Project Mentorship</option>
+                <option value="Live Robotics & Drone Demo">Free Live School Demo</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-orange btn-sm">Request Instant Callback</button>
+            <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919591817004?text=Hello%20Vigyantra%20Team%2C%20please%20share%20school%20STEM%20lab%20details." target="_blank" rel="noopener noreferrer">Direct WhatsApp</a>
+          </div>
+        </form>
+        <div id="cbFormSuccess" class="form-success-banner" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       PRESENTATION MODE FLOATING DECK CONTROLS
+       ====================================================================== -->
+  <div id="presentationBar" class="presentation-bar" role="region" aria-label="School presentation controls">
+    <button id="presPrevBtn" class="pres-btn" type="button">&larr; Prev</button>
+    <span id="presSlideIndicator" class="pres-slide-indicator"><span class="pres-slide-num">01 / 07</span> &bull; Welcome</span>
+    <button id="presNextBtn" class="pres-btn" type="button">Next &rarr;</button>
+    <button id="presVoiceBtn" class="pres-btn" type="button">Narrate</button>
+    <button id="presExitBtn" class="pres-btn exit" type="button">Exit</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
