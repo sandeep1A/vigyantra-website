@@ -31,4 +31,4 @@ vigyantra-website/
 ## Contact
 - **Phone / WhatsApp:** `+91 95918-17004`
 - **Email:** `vigyantra27@gmail.com`
-- **Website:** `https://vigyantra.com`
+- **Website:** `https://vigyantra.co.in`
